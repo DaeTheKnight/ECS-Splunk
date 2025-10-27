@@ -1,0 +1,19 @@
+    services:
+      splunk:
+        image: splunk/splunk:latest
+        hostname: splunk-standalone
+        environment:
+          SPLUNK_PASSWORD: our_secure_password
+          SPLUNK_START_ARGS: --accept-license
+          SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+          SPLUNK_LICENSE_URI: Free # Or specify a path to a license file
+        ports:
+          - "8000:8000" # Splunk Web UI
+          - "8088:8088" # HEC (HTTP Event Collector)
+          - "8089:8089" # Management port
+        volumes:
+          - splunk_data:/opt/splunk/var
+          - splunk_etc:/opt/splunk/etc
+    volumes:
+      splunk_data:
+      splunk_etc:
